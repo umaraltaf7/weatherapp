@@ -1,0 +1,1339 @@
+/* ===== Global Styles ===== */
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  /* Performance optimizations for smooth scrolling */
+  -webkit-overflow-scrolling: touch;
+  transform: translateZ(0);
+  will-change: scroll-position;
+}
+
+.background-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  transition: background 0.8s ease-in-out;
+  /* GPU acceleration for better performance */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* ===== Animated Clouds ===== */
+.clouds-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  opacity: 0.6;
+  animation: float 20s infinite linear;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.cloud:before,
+.cloud:after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+}
+
+.cloud1 {
+  width: 100px;
+  height: 40px;
+  top: 20%;
+  left: -100px;
+  animation-duration: 25s;
+}
+
+.cloud1:before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 10px;
+}
+
+.cloud1:after {
+  width: 60px;
+  height: 40px;
+  top: -15px;
+  right: 10px;
+}
+
+.cloud2 {
+  width: 80px;
+  height: 30px;
+  top: 40%;
+  left: -80px;
+  animation-duration: 30s;
+  animation-delay: -5s;
+}
+
+.cloud2:before {
+  width: 40px;
+  height: 40px;
+  top: -20px;
+  left: 15px;
+}
+
+.cloud2:after {
+  width: 50px;
+  height: 30px;
+  top: -10px;
+  right: 15px;
+}
+
+.cloud3 {
+  width: 120px;
+  height: 50px;
+  top: 60%;
+  left: -120px;
+  animation-duration: 35s;
+  animation-delay: -10s;
+}
+
+.cloud3:before {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: 20px;
+}
+
+.cloud3:after {
+  width: 70px;
+  height: 50px;
+  top: -20px;
+  right: 20px;
+}
+
+.cloud4 {
+  width: 90px;
+  height: 35px;
+  top: 15%;
+  left: -90px;
+  animation-duration: 28s;
+  animation-delay: -15s;
+}
+
+.cloud4:before {
+  width: 45px;
+  height: 45px;
+  top: -22px;
+  left: 12px;
+}
+
+.cloud4:after {
+  width: 55px;
+  height: 35px;
+  top: -12px;
+  right: 12px;
+}
+
+.cloud5 {
+  width: 110px;
+  height: 45px;
+  top: 75%;
+  left: -110px;
+  animation-duration: 32s;
+  animation-delay: -20s;
+}
+
+.cloud5:before {
+  width: 55px;
+  height: 55px;
+  top: -27px;
+  left: 18px;
+}
+
+.cloud5:after {
+  width: 65px;
+  height: 45px;
+  top: -17px;
+  right: 18px;
+}
+
+@keyframes float {
+  0% {
+    transform: translateX(-100px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 100px));
+  }
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.2);
+  min-height: 100vh;
+  padding: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.app-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ===== Search Container ===== */
+.search-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(135deg, #fff, #ddd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+}
+
+.search-bar input {
+  flex: 1;
+  max-width: 300px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  color: #fff;
+}
+
+.search-bar input::placeholder {
+  color: #ddd;
+}
+
+.search-bar button {
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #4a90e2, #007bff);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.search-bar button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #5aa4f2, #1a8cff);
+}
+
+/* ===== Main Weather Layout ===== */
+.main-weather-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+  align-items: start;
+}
+
+.weather-main-info {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.weather-main-info h1 {
+  font-size: 6rem;
+  font-weight: 300;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.weather-main-info .temp-unit {
+  font-size: 2rem;
+  opacity: 0.8;
+  vertical-align: top;
+}
+
+.weather-condition {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin: 10px 0;
+  text-transform: capitalize;
+}
+
+.weather-description {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.weather-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.location-icon {
+  font-size: 1rem;
+}
+
+.widget-icon {
+  font-size: 1rem;
+}
+
+.weather-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.widget {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.widget-title {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wind-gauge {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+}
+
+.wind-circle {
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  position: relative;
+}
+
+.wind-value {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.wind-speed {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.wind-unit {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.sun-times {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.sun-time {
+  text-align: center;
+}
+
+.sun-time-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.sun-time-value {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.current-time {
+  text-align: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.current-time-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.current-time-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #FFD700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  letter-spacing: 1px;
+}
+
+.current-time-below-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-weight: 700;
+  color: #FFD700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+  font-size: 1.1rem;
+}
+
+.small-sun {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.sun-arc {
+  width: 100%;
+  height: 60px;
+  position: relative;
+  margin: 15px 0;
+}
+
+.sun-path {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.sun-position {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+  border: 2px solid #FFD700;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+@media (max-width: 768px) {
+  .search-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .main-weather-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .weather-main-info h1 {
+    font-size: 4rem;
+  }
+
+  .weather-widgets {
+    flex-direction: row;
+  }
+}
+
+/* ===== Details Grid ===== */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+/* ===== Forecast Section (Pro Responsive) ===== */
+.forecast-container {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: clamp(16px, 4vw, 24px); /* Responsive border radius */
+  padding: clamp(15px, 5vw, 30px); /* Responsive padding */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  margin-top: clamp(15px, 5vw, 30px); /* Responsive margin */
+  overflow: hidden; /* Prevents content from overflowing */
+}
+
+/* Forecast Row: Horizontal scroll for small screens */
+.forecast-row {
+  display: flex;
+  justify-content: flex-start; /* Aligns cards to the left for better scrolling */
+  gap: clamp(8px, 2vw, 15px); /* Responsive gap */
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 0;
+  scrollbar-width: thin; /* Modern scrollbar for Firefox */
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  -ms-overflow-style: none; /* Hides scrollbar in IE/Edge */
+  scroll-snap-type: x mandatory; /* Snaps to cards while scrolling */
+}
+
+/* Hide scrollbar for Chrome/Safari */
+.forecast-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Forecast Card: Flexible sizing */
+.forecast-card {
+  text-align: center;
+  flex: 0 0 clamp(100px, 20vw, 120px); /* Fixed flexible width */
+  min-width: 0; /* Prevents flex item overflow */
+  scroll-snap-align: start; /* Aligns card to the start of the container */
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: clamp(12px, 3vw, 16px); /* Responsive border radius */
+  padding: clamp(10px, 3vw, 20px); /* Responsive padding */
+  transition: transform 0.2s, background 0.2s;
+  user-select: none; /* Prevents text selection during touch */
+  touch-action: manipulation; /* Optimizes for touch devices */
+  padding: 5px 5px;
+}
+
+.forecast-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Typography */
+.forecast-day {
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  font-weight: 500;
+  margin-bottom: clamp(5px, 1.5vw, 10px);
+  opacity: 0.9;
+}
+
+.forecast-icon {
+  width: clamp(30px, 8vw, 50px);
+  height: clamp(30px, 8vw, 50px);
+  margin: clamp(5px, 1.5vw, 10px) auto;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+.forecast-temps {
+  margin-top: clamp(5px, 1.5vw, 10px);
+}
+
+.forecast-high {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  font-weight: 600;
+  margin: 0;
+}
+
+.forecast-low {
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  opacity: 0.7;
+  margin: 0;
+}
+
+.forecast-condition {
+  font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+  opacity: 0.8;
+  margin-top: clamp(3px, 1vw, 5px);
+  text-transform: capitalize;
+}
+
+/* Media Queries for Fine-Tuning */
+@media (min-width: 1024px) {
+  .forecast-container {
+    width: 95%;
+  }
+  .forecast-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    overflow-x: visible;
+    gap: 15px;
+  }
+
+  .forecast-card {
+    flex: none;
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .forecast-container{
+    width: 90%;
+  }
+  .forecast-card {
+    min-width: 80px; /* Ensures cards are not too small on mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .forecast-container {
+    border-radius: 16px;
+    padding: 15px;
+  }
+
+  .forecast-card {
+    padding: 10px 8px;
+  }
+}
+
+/* ===== Loader ===== */
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+}
+
+.loader div {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.6);
+  border-top: 5px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== Time-Based Animated Elements ===== */
+
+/* Performance optimization for all animated elements */
+.morning-sun, .day-sun, .evening-sun, .moon-container,
+.stars-container, .shooting-stars, .birds-container,
+.rain-container, .snow-container, .lightning-container,
+.storm-clouds, .fog-container, .wind-lines,
+.evening-particles {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Morning Sun */
+.morning-sun {
+  position: absolute;
+  top: 15%;
+  right: 20%;
+  z-index: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.sun-orb {
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.95) 0%, rgba(255, 215, 0, 0.7) 25%, rgba(255, 215, 0, 0.3) 50%, rgba(255, 215, 0, 0.1) 75%, transparent 100%);
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 0 80px rgba(255, 215, 0, 1), 0 0 120px rgba(255, 215, 0, 0.8), inset 0 0 40px rgba(255, 255, 255, 0.5);
+  animation: sunPulse 4s ease-in-out infinite;
+  filter: blur(1px);
+}
+
+.sun-orb.bright {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255, 255, 0, 0.98) 0%, rgba(255, 215, 0, 0.8) 25%, rgba(255, 215, 0, 0.4) 50%, rgba(255, 215, 0, 0.15) 75%, transparent 100%);
+  border: none;
+  box-shadow: 0 0 100px rgba(255, 255, 0, 1), 0 0 150px rgba(255, 255, 0, 0.8), inset 0 0 50px rgba(255, 255, 255, 0.6);
+  filter: blur(1px);
+}
+
+.sun-orb.sunset {
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.95) 0%, rgba(247, 147, 30, 0.7) 25%, rgba(255, 107, 53, 0.3) 50%, rgba(255, 107, 53, 0.1) 75%, transparent 100%);
+  border: none;
+  box-shadow: 0 0 80px rgba(255, 107, 53, 1), 0 0 120px rgba(255, 107, 53, 0.8), inset 0 0 40px rgba(255, 255, 255, 0.5);
+  filter: blur(1px);
+}
+
+.sun-rays-morning, .sun-rays-day, .sun-rays-evening {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  animation: sunRotate 20s linear infinite;
+}
+
+.sun-rays-morning::before, .sun-rays-day::before, .sun-rays-evening::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    transparent 0deg,
+    rgba(255, 215, 0, 0.1) 10deg,
+    transparent 20deg,
+    rgba(255, 215, 0, 0.1) 30deg,
+    transparent 40deg,
+    rgba(255, 215, 0, 0.1) 50deg,
+    transparent 60deg,
+    rgba(255, 215, 0, 0.1) 70deg,
+    transparent 80deg,
+    rgba(255, 215, 0, 0.1) 90deg,
+    transparent 100deg
+  );
+  border-radius: 50%;
+}
+
+/* Day Sun */
+.day-sun {
+  position: absolute;
+  top: 10%;
+  right: 15%;
+  z-index: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Evening Sun */
+.evening-sun {
+  position: absolute;
+  top: 60%;
+  right: 10%;
+  z-index: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* Evening Particles */
+.evening-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 165, 0, 0.6);
+  border-radius: 50%;
+  animation: particleFloat 8s ease-in-out infinite;
+}
+
+.particle-0 { top: 20%; left: 10%; animation-delay: 0s; }
+.particle-1 { top: 30%; left: 80%; animation-delay: 2s; }
+.particle-2 { top: 50%; left: 15%; animation-delay: 4s; }
+.particle-3 { top: 70%; left: 85%; animation-delay: 6s; }
+
+/* Moon */
+.moon-container {
+  position: absolute;
+  top: 15%;
+  right: 20%;
+  z-index: 1;
+}
+
+.moon {
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 30%, #F5F5DC 0%, #E6E6FA 50%, #D3D3D3 100%);
+  border-radius: 50%;
+  position: relative;
+  animation: moonGlow 6s ease-in-out infinite;
+}
+
+.moon::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  width: 12px;
+  height: 12px;
+  background: rgba(169, 169, 169, 0.3);
+  border-radius: 50%;
+}
+
+.moon::after {
+  content: '';
+  position: absolute;
+  top: 60%;
+  left: 60%;
+  width: 8px;
+  height: 8px;
+  background: rgba(169, 169, 169, 0.2);
+  border-radius: 50%;
+}
+
+.moon-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(245, 245, 220, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: moonGlowPulse 8s ease-in-out infinite;
+}
+
+/* Stars */
+.stars-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  color: #FFF;
+  font-size: 12px;
+  animation: starTwinkle 3s ease-in-out infinite;
+}
+
+.star-0 { top: 10%; left: 20%; animation-delay: 0s; }
+.star-1 { top: 15%; left: 70%; animation-delay: 0.5s; }
+.star-2 { top: 25%; left: 40%; animation-delay: 1s; }
+.star-3 { top: 35%; left: 80%; animation-delay: 1.5s; }
+.star-4 { top: 45%; left: 10%; animation-delay: 2s; }
+
+/* Shooting Stars */
+.shooting-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #FFF;
+  border-radius: 50%;
+  animation: shootingStar 4s ease-out infinite;
+}
+
+.shooting-star-1 {
+  top: 20%;
+  left: 80%;
+  animation-delay: 0s;
+}
+
+.shooting-star-2 {
+  top: 40%;
+  left: 90%;
+  animation-delay: 8s;
+}
+
+.shooting-star-3 {
+  top: 60%;
+  left: 85%;
+  animation-delay: 16s;
+}
+
+/* Birds */
+.birds-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bird {
+  position: absolute;
+  font-size: 16px;
+  animation: birdFly 15s linear infinite;
+}
+
+.bird-1 { top: 25%; left: -50px; animation-delay: 0s; }
+.bird-2 { top: 30%; left: -50px; animation-delay: 3s; }
+.bird-3 { top: 35%; left: -50px; animation-delay: 6s; }
+.bird-4 { top: 20%; left: -50px; animation-delay: 9s; }
+.bird-5 { top: 40%; left: -50px; animation-delay: 12s; }
+
+/* ===== Enhanced Weather Animations ===== */
+
+/* Rain Effects */
+.rain-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.raindrop {
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background: linear-gradient(to bottom, rgba(173, 216, 230, 0.6), rgba(135, 206, 235, 0.8));
+  border-radius: 0 0 2px 2px;
+  animation: rainFall 1s linear infinite;
+}
+
+.rain-ripples {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ripple {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(173, 216, 230, 0.4);
+  border-radius: 50%;
+  animation: rippleEffect 2s ease-out infinite;
+}
+
+/* Snow Effects */
+.snow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.snowflake {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  animation: snowFall 8s linear infinite;
+}
+
+.snow-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.3), transparent);
+  z-index: 1;
+}
+
+/* Lightning Effects */
+.lightning-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.lightning-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  animation: lightningFlash 6s ease-in-out infinite;
+}
+
+.lightning-bolt {
+  position: absolute;
+  width: 3px;
+  height: 200px;
+  background: linear-gradient(to bottom, #FFF, #87CEEB);
+  opacity: 0;
+  animation: lightningBolt 6s ease-in-out infinite;
+}
+
+.lightning-bolt-1 {
+  top: 10%;
+  left: 30%;
+  transform: rotate(15deg);
+  animation-delay: 0.1s;
+}
+
+.lightning-bolt-2 {
+  top: 15%;
+  left: 70%;
+  transform: rotate(-10deg);
+  animation-delay: 0.2s;
+}
+
+/* Storm Clouds */
+.storm-clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.storm-cloud {
+  position: absolute;
+  background: rgba(47, 79, 79, 0.6);
+  border-radius: 50px;
+  animation: stormCloudMove 20s ease-in-out infinite;
+}
+
+.storm-cloud-1 {
+  width: 200px;
+  height: 80px;
+  top: 20%;
+  left: -200px;
+  animation-delay: 0s;
+}
+
+.storm-cloud-2 {
+  width: 150px;
+  height: 60px;
+  top: 30%;
+  left: -150px;
+  animation-delay: 5s;
+}
+
+/* Fog Effects */
+.fog-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fog-layer {
+  position: absolute;
+  width: 120%;
+  height: 100px;
+  background: linear-gradient(to right, transparent, rgba(211, 211, 211, 0.4), transparent);
+  animation: fogMove 15s ease-in-out infinite;
+}
+
+.fog-layer-1 {
+  top: 30%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.fog-layer-2 {
+  top: 50%;
+  left: -10%;
+  animation-delay: 5s;
+}
+
+.fog-layer-3 {
+  top: 70%;
+  left: -10%;
+  animation-delay: 10s;
+}
+
+/* Wind Effects */
+.wind-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wind-line {
+  position: absolute;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: windMove 3s ease-in-out infinite;
+}
+
+.wind-line-0 { top: 25%; animation-delay: 0s; }
+.wind-line-1 { top: 45%; animation-delay: 1s; }
+.wind-line-2 { top: 65%; animation-delay: 2s; }
+
+/* ===== Keyframe Animations ===== */
+
+/* Optimized animations with GPU acceleration */
+@keyframes sunPulse {
+  0%, 100% { transform: translateZ(0) scale(1); }
+  50% { transform: translateZ(0) scale(1.1); }
+}
+
+@keyframes sunRotate {
+  0% { transform: translate(-50%, -50%) translateZ(0) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) translateZ(0) rotate(360deg); }
+}
+
+@keyframes moonGlow {
+  0%, 100% { opacity: 0.8; transform: translateZ(0); }
+  50% { opacity: 1; transform: translateZ(0); }
+}
+
+@keyframes moonGlowPulse {
+  0%, 100% { transform: translate(-50%, -50%) translateZ(0) scale(1); }
+  50% { transform: translate(-50%, -50%) translateZ(0) scale(1.2); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; transform: translateZ(0) scale(1); }
+  50% { opacity: 1; transform: translateZ(0) scale(1.2); }
+}
+
+@keyframes shootingStar {
+  0% { 
+    opacity: 0; 
+    transform: translateX(0) translateY(0) translateZ(0); 
+  }
+  10% { 
+    opacity: 1; 
+  }
+  90% { 
+    opacity: 1; 
+  }
+  100% { 
+    opacity: 0; 
+    transform: translateX(-200px) translateY(100px) translateZ(0); 
+  }
+}
+
+@keyframes birdFly {
+  0% { transform: translateX(-50px) translateZ(0); }
+  100% { transform: translateX(calc(100vw + 50px)) translateZ(0); }
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg) translateZ(0); opacity: 0.6; }
+  50% { transform: translateY(-20px) rotate(180deg) translateZ(0); opacity: 1; }
+}
+
+@keyframes rainFall {
+  0% { 
+    top: -20px; 
+    opacity: 0; 
+  }
+  10% { 
+    opacity: 1; 
+  }
+  90% { 
+    opacity: 1; 
+  }
+  100% { 
+    top: 100vh; 
+    opacity: 0; 
+  }
+}
+
+@keyframes rippleEffect {
+  0% { 
+    transform: scale(0); 
+    opacity: 1; 
+  }
+  100% { 
+    transform: scale(4); 
+    opacity: 0; 
+  }
+}
+
+@keyframes snowFall {
+  0% { 
+    top: -20px; 
+    opacity: 0; 
+    transform: translateX(0) rotate(0deg) translateZ(0); 
+  }
+  10% { 
+    opacity: 1; 
+  }
+  90% { 
+    opacity: 1; 
+  }
+  100% { 
+    top: 100vh; 
+    opacity: 0; 
+    transform: translateX(100px) rotate(360deg) translateZ(0); 
+  }
+}
+
+@keyframes lightningFlash {
+  0%, 90%, 100% { opacity: 0; }
+  5%, 10% { opacity: 1; }
+}
+
+@keyframes lightningBolt {
+  0%, 90%, 100% { opacity: 0; }
+  5%, 10% { opacity: 1; }
+}
+
+@keyframes stormCloudMove {
+  0% { transform: translateX(0) translateZ(0); }
+  100% { transform: translateX(calc(100vw + 200px)) translateZ(0); }
+}
+
+@keyframes fogMove {
+  0%, 100% { transform: translateX(-20%) translateZ(0); }
+  50% { transform: translateX(20%) translateZ(0); }
+}
+
+@keyframes windMove {
+  0% { 
+    left: -50px; 
+    opacity: 0;
+    transform: translateZ(0);
+  }
+  20% { 
+    opacity: 1; 
+  }
+  80% { 
+    opacity: 1; 
+  }
+  100% { 
+    left: 100vw; 
+    opacity: 0;
+    transform: translateZ(0);
+  }
+}
+
+/* Generate random positions for raindrops */
+.raindrop-0 { left: 5%; animation-delay: 0s; }
+.raindrop-1 { left: 15%; animation-delay: 0.1s; }
+.raindrop-2 { left: 25%; animation-delay: 0.2s; }
+.raindrop-3 { left: 35%; animation-delay: 0.3s; }
+.raindrop-4 { left: 45%; animation-delay: 0.4s; }
+.raindrop-5 { left: 55%; animation-delay: 0.5s; }
+.raindrop-6 { left: 65%; animation-delay: 0.6s; }
+.raindrop-7 { left: 75%; animation-delay: 0.7s; }
+.raindrop-8 { left: 85%; animation-delay: 0.8s; }
+.raindrop-9 { left: 95%; animation-delay: 0.9s; }
+
+/* Generate random positions for snowflakes */
+.snowflake-0 { left: 10%; animation-delay: 0s; animation-duration: 8s; }
+.snowflake-1 { left: 20%; animation-delay: 1s; animation-duration: 10s; }
+.snowflake-2 { left: 30%; animation-delay: 2s; animation-duration: 7s; }
+.snowflake-3 { left: 40%; animation-delay: 3s; animation-duration: 9s; }
+.snowflake-4 { left: 50%; animation-delay: 4s; animation-duration: 11s; }
+.snowflake-5 { left: 60%; animation-delay: 5s; animation-duration: 8s; }
+.snowflake-6 { left: 70%; animation-delay: 6s; animation-duration: 10s; }
+.snowflake-7 { left: 80%; animation-delay: 7s; animation-duration: 9s; }
+
+/* Generate random positions for ripples */
+.ripple-0 { left: 20%; animation-delay: 0s; }
+.ripple-1 { left: 50%; animation-delay: 0.5s; }
+.ripple-2 { left: 80%; animation-delay: 1s; }
+
+/* Global/programmatic smooth scrolling (supports anchors + scrollIntoView) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Additional performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+/* Optimize scrolling performance */
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* Contain layout and paint for better performance */
+.background-wrapper > * {
+  contain: layout style paint;
+}
+
+/* Optimize heavy animations */
+@media (max-width: 768px) {
+  /* Reduce animation complexity on mobile */
+  .rain-container .raindrop:nth-child(n+50) {
+    display: none;
+  }
+  
+  .snow-container .snowflake:nth-child(n+30) {
+    display: none;
+  }
+  
+  .stars-container .star:nth-child(n+20) {
+    display: none;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  
+  /* Disable animations for users who prefer reduced motion */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
